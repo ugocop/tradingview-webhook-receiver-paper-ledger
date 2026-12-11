@@ -1,0 +1,56 @@
+//@version=6
+// TV Webhook Sender (Demo EMA Cross)
+// Demo signal logic only. This is not a trading recommendation.
+//
+// Alert setup:
+//   1. Add this indicator to the chart.
+//   2. Create an alert with condition "Any alert() function call".
+//   3. Webhook URL = the receiver's public HTTPS URL + /webhook.
+// The secret input is a placeholder. Replace it before you create the alert.
+// Do not put a real secret in this file. TradingView cannot set custom headers,
+// so the secret travels in the JSON body.
+indicator("TV Webhook Sender (Demo EMA Cross)", overlay=true)
+
+secret = input.string("REPLACE_WITH_YOUR_SECRET", "Webhook secret (placeholder)", tooltip="Placeholder only. Replace it with your webhook secret before creating the alert. Do not commit a real secret.")
+strategyName = input.string("EMA Cross Demo", "Strategy name")
+fastLen = input.int(9, "EMA fast length", minval=1)
+slowLen = input.int(21, "EMA slow length", minval=1)
+atrLen = input.int(14, "ATR length", minval=1)
+slMult = input.float(1.5, "Stop-loss ATR multiple", minval=0.0)
+tpMult = input.float(3.0, "Take-profit ATR multiple", minval=0.0)
+sendExit = input.bool(true, "Send FLAT on the opposite cross")
+
+emaFast = ta.ema(close, fastLen)
+emaSlow = ta.ema(close, slowLen)
+atrValue = ta.atr(atrLen)
+
+longCross = ta.crossover(emaFast, emaSlow)
+shortCross = ta.crossunder(emaFast, emaSlow)
+
+f_payload(side, px, sl, tp, withStops) =>
+    iso = str.format_time(time, "yyyy-MM-dd'T'HH:mm:ss'Z'", "UTC")
+    alertId = strategyName + "-" + syminfo.tickerid + "-" + timeframe.period + "-" + side + "-" + iso
+    priceText = str.tostring(px, format.mintick)
+    msg = '{"secret":"' + secret + '","alert_id":"' + alertId + '","strategy":"' + strategyName + '","symbol":"' + syminfo.tickerid + '","timeframe":"' + timeframe.period + '","side":"' + side + '","bar_time":"' + iso + '","price":' + priceText
+    if withStops
+        msg := msg + ',"stop_loss":' + str.tostring(sl, format.mintick) + ',"take_profit":' + str.tostring(tp, format.mintick)
+    msg + '}'
+
+if barstate.isconfirmed and longCross
+    if sendExit
+        alert(f_payload("FLAT", close, close, close, false), alert.freq_once_per_bar_close)
+    buySl = close - slMult * atrValue
+    buyTp = close + tpMult * atrValue
+    alert(f_payload("BUY", close, buySl, buyTp, true), alert.freq_once_per_bar_close)
+
+if barstate.isconfirmed and shortCross
+    if sendExit
+        alert(f_payload("FLAT", close, close, close, false), alert.freq_once_per_bar_close)
+    sellSl = close + slMult * atrValue
+    sellTp = close - tpMult * atrValue
+    alert(f_payload("SELL", close, sellSl, sellTp, true), alert.freq_once_per_bar_close)
+
+plot(emaFast, "EMA fast", color=color.new(color.teal, 0))
+plot(emaSlow, "EMA slow", color=color.new(color.orange, 0))
+plotshape(longCross and barstate.isconfirmed, title="Demo BUY", style=shape.triangleup, location=location.belowbar, color=color.teal, size=size.tiny, text="BUY")
+plotshape(shortCross and barstate.isconfirmed, title="Demo SELL", style=shape.triangledown, location=location.abovebar, color=color.orange, size=size.tiny, text="SELL")

@@ -1,0 +1,33 @@
+{
+  "fixture": "data/sample_webhooks.jsonl",
+  "events_total": 21,
+  "counts_by_status": {
+    "REJECTED_AUTH": 1,
+    "REJECTED_SCHEMA": 2,
+    "DUPLICATE_IGNORED": 2,
+    "REJECTED_UNMAPPED_SYMBOL": 1,
+    "REJECTED_SYMBOL_OPEN": 1,
+    "REJECTED_MAX_POSITIONS": 1,
+    "REJECTED_DAILY_LOSS": 1,
+    "ACCEPTED_OPEN": 6,
+    "ACCEPTED_CLOSE": 4,
+    "IGNORED_NO_POSITION": 2
+  },
+  "http_counts": {
+    "200": 18,
+    "401": 1,
+    "422": 2
+  },
+  "orders_total": 10,
+  "positions_opened": 6,
+  "positions_closed": 4,
+  "positions_open": 2,
+  "starting_equity": 10000.0,
+  "ending_equity": 9791.2,
+  "realized_pnl_total": -208.8,
+  "realized_pnl_by_day": {
+    "2026-12-08": -322.8,
+    "2026-12-09": 114.0
+  },
+  "telegram_messages": 19
+}

@@ -1,0 +1,51 @@
+# Demo configuration for the paper-only TradingView webhook receiver.
+# WEBHOOK_SECRET overrides webhook_secret when the environment variable is set.
+# The value below is a demo placeholder, not a production secret.
+
+webhook_secret: demo-webhook-secret
+db_path: outputs/demo_ledger.db
+output_dir: outputs
+starting_equity: 10000
+risk_pct: 1.0
+max_open_positions: 3
+daily_loss_limit_pct: 3.0
+trading_enabled: true
+dry_run: true
+
+symbol_map:
+  "OANDA:EURUSD":
+    symbol: EURUSD
+    quantity_unit: lots
+    contract_size: 100000
+    price_step: 0.00001
+    qty_step: 0.01
+    min_qty: 0.01
+    max_qty: 50
+    quote_currency: USD
+  "FX:GBPUSD":
+    symbol: GBPUSD
+    quantity_unit: lots
+    contract_size: 100000
+    price_step: 0.00001
+    qty_step: 0.01
+    min_qty: 0.01
+    max_qty: 50
+    quote_currency: USD
+  "OANDA:XAUUSD":
+    symbol: XAUUSD
+    quantity_unit: lots
+    contract_size: 100
+    price_step: 0.01
+    qty_step: 0.01
+    min_qty: 0.01
+    max_qty: 100
+    quote_currency: USD
+  "BINANCE:BTCUSDT":
+    symbol: BTCUSDT
+    quantity_unit: BTC
+    contract_size: 1
+    price_step: 0.01
+    qty_step: 0.001
+    min_qty: 0.001
+    max_qty: 10
+    quote_currency: USDT
