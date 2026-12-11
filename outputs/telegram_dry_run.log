@@ -1,0 +1,92 @@
+[Paper Ledger] OPEN EURUSD BUY 0.40 lots @ 1.05230
+SL 1.04980 | TP 1.05730 | risk 100.00 USD (1.0%)
+Strategy EMA Cross Demo | 60 | bar 2026-12-08 08:00 UTC
+Paper-only coding sample. Not trading advice.
+
+[Paper Ledger] OPEN XAUUSD BUY 0.08 lots @ 2648.50
+SL 2636.50 | TP 2672.50 | risk 96.00 USD (1.0%)
+Strategy EMA Cross Demo | 60 | bar 2026-12-08 09:00 UTC
+Paper-only coding sample. Not trading advice.
+
+[Paper Ledger] OPEN BTCUSDT BUY 0.076 BTC @ 96500.00
+SL 95200.00 | TP 99100.00 | risk 98.80 USD (1.0%)
+Strategy EMA Cross Demo | 60 | bar 2026-12-08 10:00 UTC
+Paper-only coding sample. Not trading advice.
+
+[Paper Ledger] REJECTED GBPUSD BUY - REJECTED_MAX_POSITIONS
+Reason: 3 open positions (limit 3)
+Strategy EMA Cross Demo | 60 | bar 2026-12-08 11:00 UTC
+Paper-only coding sample. Not trading advice.
+
+[Paper Ledger] REJECTED EURUSD SELL - REJECTED_SYMBOL_OPEN
+Reason: symbol already has an open position
+Strategy EMA Cross Demo | 60 | bar 2026-12-08 11:30 UTC
+Paper-only coding sample. Not trading advice.
+
+[Paper Ledger] REJECTED - REJECTED_AUTH
+Reason: invalid secret
+Paper-only coding sample. Not trading advice.
+
+[Paper Ledger] REJECTED - REJECTED_SCHEMA
+Reason: malformed JSON
+Paper-only coding sample. Not trading advice.
+
+[Paper Ledger] REJECTED OANDA:USDJPY BUY - REJECTED_UNMAPPED_SYMBOL
+Reason: ticker not in symbol_map
+Strategy EMA Cross Demo | 60 | bar 2026-12-08 12:15 UTC
+Paper-only coding sample. Not trading advice.
+
+[Paper Ledger] REJECTED OANDA:EURUSD BUY - REJECTED_SCHEMA
+Reason: stop_loss must be below price for BUY
+Strategy EMA Cross Demo | 60 | bar 2026-12-08 12:30 UTC
+Paper-only coding sample. Not trading advice.
+
+[Paper Ledger] IGNORED GBPUSD FLAT - IGNORED_NO_POSITION
+Reason: no open position
+Strategy EMA Cross Demo | 60 | bar 2026-12-08 13:00 UTC
+Paper-only coding sample. Not trading advice.
+
+[Paper Ledger] CLOSE EURUSD BUY 0.40 lots @ 1.04910
+Realized PnL -128.00 USD | equity 9872.00 USD
+Strategy EMA Cross Demo | 60 | bar 2026-12-08 14:00 UTC
+Paper-only coding sample. Not trading advice.
+
+[Paper Ledger] CLOSE XAUUSD BUY 0.08 lots @ 2636.50
+Realized PnL -96.00 USD | equity 9776.00 USD
+Strategy EMA Cross Demo | 60 | bar 2026-12-08 15:00 UTC
+Paper-only coding sample. Not trading advice.
+
+[Paper Ledger] CLOSE BTCUSDT BUY 0.076 BTC @ 95200.00
+Realized PnL -98.80 USD | equity 9677.20 USD
+Strategy EMA Cross Demo | 60 | bar 2026-12-08 16:00 UTC
+Paper-only coding sample. Not trading advice.
+
+[Paper Ledger] REJECTED GBPUSD BUY - REJECTED_DAILY_LOSS
+Reason: daily realized loss limit reached
+Strategy EMA Cross Demo | 60 | bar 2026-12-08 17:00 UTC
+Paper-only coding sample. Not trading advice.
+
+[Paper Ledger] OPEN EURUSD BUY 0.38 lots @ 1.04800
+SL 1.04550 | TP 1.05300 | risk 95.00 USD (1.0%)
+Strategy EMA Cross Demo | 60 | bar 2026-12-09 08:00 UTC
+Paper-only coding sample. Not trading advice.
+
+[Paper Ledger] OPEN GBPUSD SELL 0.19 lots @ 1.26500
+SL 1.27000 | TP 1.25500 | risk 95.00 USD (1.0%)
+Strategy EMA Cross Demo | 60 | bar 2026-12-09 09:00 UTC
+Paper-only coding sample. Not trading advice.
+
+[Paper Ledger] OPEN XAUUSD BUY 0.08 lots @ 2650.00
+SL 2638.00 | TP 2674.00 | risk 96.00 USD (1.0%)
+Strategy EMA Cross Demo | 60 | bar 2026-12-09 10:00 UTC
+Paper-only coding sample. Not trading advice.
+
+[Paper Ledger] CLOSE EURUSD BUY 0.38 lots @ 1.05100
+Realized PnL 114.00 USD | equity 9791.20 USD
+Strategy EMA Cross Demo | 60 | bar 2026-12-09 14:00 UTC
+Paper-only coding sample. Not trading advice.
+
+[Paper Ledger] IGNORED BTCUSDT FLAT - IGNORED_NO_POSITION
+Reason: no open position
+Strategy EMA Cross Demo | 60 | bar 2026-12-09 15:00 UTC
+Paper-only coding sample. Not trading advice.
