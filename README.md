@@ -1,2 +1,3 @@
 # tradingview-webhook-receiver-paper-ledger
-TradingView webhook alert receiver (FastAPI) with a SQLite paper order ledger, risk guardrails and a read-only Streamlit dashboard. Coding showcase, paper-only, not a profit claim.
+
+Placeholder. The project (TradingView webhook alert receiver, paper ledger and Streamlit dashboard) is being built on a feature branch and will replace this file.
